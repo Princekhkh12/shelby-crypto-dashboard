@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Crypto Dashboard</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #111;
+            color: white;
+            text-align: center;
+        }
+
+        .box {
+            background: #222;
+            margin: 20px;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        button {
+            padding: 10px;
+            border: none;
+            background: green;
+            color: white;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Simple Crypto Dashboard</h1>
+
+<div class="box">
+    <h2>BTC Price</h2>
+    <p id="btc">Loading...</p>
+</div>
+
+<div class="box">
+    <h2>ETH Price</h2>
+    <p id="eth">Loading...</p>
+</div>
+
+<button onclick="loadPrice()">Load Price</button>
+
+<script>
+
+function loadPrice() {
+
+    fetch("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd")
+    .then(res => res.json())
+    .then(data => {
+
+        document.getElementById("btc").innerText =
+        "$ " + data.bitcoin.usd;
+
+        document.getElementById("eth").innerText =
+        "$ " + data.ethereum.usd;
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>
